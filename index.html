@@ -56,6 +56,12 @@
     .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
     .card { min-width: 0; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-top: .28rem solid var(--gold); border-radius: .65rem; }
     h3 { font-size: 1.52rem; line-height: 1.18; letter-spacing: -.025em; }
+    .card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; }
+    .platform {
+      border: 1px solid #d5c294; border-radius: .28rem;
+      padding: .18rem .55rem; background: #f7efd9;
+      color: var(--navy); font-size: .9rem; font-weight: 720;
+    }
     .description { color: var(--quiet); margin-top: .48rem; }
     .fields { display: grid; gap: .85rem; margin-top: 1.2rem; }
     .field { display: grid; gap: .28rem; }
@@ -75,6 +81,7 @@
       color: var(--paper); background: var(--navy); font-weight: 730; text-align: center; cursor: pointer;
     }
     .copy:hover { background: var(--blue); border-color: var(--blue); }
+    .platform-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
     .copy-icon { width: .72em; height: .83em; border: 2px solid currentColor; border-radius: .12em; position: relative; }
     .copy-icon::before { content: ""; position: absolute; top: -.25em; left: .14em; width: .63em; height: .76em; border: 2px solid currentColor; border-left: 0; border-bottom: 0; border-radius: .1em; }
     .status { margin-top: .48rem; min-height: 1.55em; color: var(--quiet); }
@@ -119,10 +126,13 @@
         <h2>Semana 1 / <span lang="en">Week 1</span></h2>
       </summary>
       <div class="week-body">
-        <p class="week-intro">Copiad el prompt de vuestra actividad y pegadlo en un chat nuevo de <a href="https://claude.ai/">Claude</a>.</p>
+        <p class="week-intro">Copiad el prompt de vuestra actividad y pegadlo en un chat nuevo de la plataforma indicada.</p>
         <div class="prompt-grid">
-          <article class="card" data-prompt-card aria-labelledby="mascota-titulo">
-            <h3 id="mascota-titulo">Draw Our Mascot</h3>
+          <article class="card" data-prompt-card data-platform="Gemini" aria-labelledby="mascota-titulo">
+            <div class="card-heading">
+              <h3 id="mascota-titulo">Draw Our Mascot</h3>
+              <span class="platform">Pegar en Gemini</span>
+            </div>
             <p class="description">Elegid un estilo y añadid los detalles de vuestra mascota.</p>
             <div class="fields">
               <div class="field">
@@ -141,7 +151,8 @@
               </div>
             </div>
             <div class="actions">
-              <button type="button" class="copy" data-copy aria-label="Copiar prompt de Draw Our Mascot"><span class="copy-icon" aria-hidden="true"></span>Copiar prompt</button>
+              <button type="button" class="copy" data-copy aria-label="Copiar prompt de Draw Our Mascot para Gemini"><span class="copy-icon" aria-hidden="true"></span>Copiar para Gemini</button>
+              <a class="platform-link" href="https://gemini.google.com/" target="_blank" rel="noopener" aria-label="Abrir Gemini en una pestaña nueva">Abrir Gemini</a>
             </div>
             <p class="status" data-status role="status" aria-atomic="true"></p>
             <details>
@@ -154,11 +165,15 @@ Show the whole mascot on a plain background. Make every feature easy to see and 
             </details>
           </article>
 
-          <article class="card" data-prompt-card aria-labelledby="objetos-titulo">
-            <h3 id="objetos-titulo">Lost Property</h3>
+          <article class="card" data-prompt-card data-platform="Claude" aria-labelledby="objetos-titulo">
+            <div class="card-heading">
+              <h3 id="objetos-titulo">Lost Property</h3>
+              <span class="platform">Pegar en Claude</span>
+            </div>
             <p class="description">Cread un juego de objetos perdidos con modo de vocabulario y modo oral por equipos.</p>
             <div class="actions">
-              <button type="button" class="copy" data-copy aria-label="Copiar prompt de Lost Property"><span class="copy-icon" aria-hidden="true"></span>Copiar prompt</button>
+              <button type="button" class="copy" data-copy aria-label="Copiar prompt de Lost Property para Claude"><span class="copy-icon" aria-hidden="true"></span>Copiar para Claude</button>
+              <a class="platform-link" href="https://claude.ai/" target="_blank" rel="noopener" aria-label="Abrir Claude en una pestaña nueva">Abrir Claude</a>
             </div>
             <p class="status" data-status role="status" aria-atomic="true"></p>
             <details>
@@ -270,7 +285,7 @@ Add “Jugar de nuevo”, “Cambiar de nivel” and “Cambiar de modo” butto
 
         const text = render();
         if (await copyText(text, button)) {
-          announce('Prompt copiado. Ya podéis pegarlo en Claude.', 'success');
+          announce(`Prompt copiado. Ya podéis pegarlo en ${card.dataset.platform}.`, 'success');
           return;
         }
 
